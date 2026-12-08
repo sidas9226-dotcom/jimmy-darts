@@ -1,91 +1,671 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JIMMY DARTS</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{min-height:100vh;background:radial-gradient(circle at 50% 12%,#38080c 0%,#0b0506 50%,#050505 100%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:16px 16px 32px}
-.top{width:100%;max-width:420px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.logo{font-weight:800;font-size:15px;letter-spacing:.8px}
-.langs{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:4px 8px}
-.lbtn{background:none;border:1px solid transparent;color:#9ca3af;padding:3px 7px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer}
-.lbtn.act{color:#fff;border-color:#ef4444;background:rgba(239,68,68,.25);box-shadow:0 0 8px rgba(239,68,68,.6)}
-.sep{color:#555;font-size:11px}
-.box{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center}
-.av{width:120px;height:120px;border-radius:50%;padding:4px;background:linear-gradient(145deg,#ef4444,#7f1d1d);box-shadow:0 0 26px rgba(239,68,68,.5);margin-bottom:14px;pointer-events:none;user-select:none}
-.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#1a0b0d}
-h1{font-size:28px;font-weight:900;letter-spacing:1px;margin-bottom:4px}
-.sub{font-size:14px;color:#d1d5db;margin-bottom:22px}
-.list{width:100%;display:flex;flex-direction:column;gap:12px}
-.btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:15px;background:rgba(24,24,27,.92);border:1px solid rgba(255,255,255,.14);text-decoration:none;color:#fff;cursor:pointer}
-.left{display:flex;align-items:center;gap:14px}
-.ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.t1{font-size:16px;font-weight:700;display:block}
-.t2{font-size:12px;color:#9ca3af;display:block;margin-top:2px}
-.arr{font-size:20px;color:#9ca3af}
-.wa{background:linear-gradient(135deg,#132e1e,#0e1c14);border:1.5px solid #4ade80;animation:pulse 2s infinite}
-.wa .ico{background:#22c55e;box-shadow:0 0 12px rgba(34,197,94,.6)}
-@keyframes pulse{0%,100%{transform:translateY(0);box-shadow:0 0 12px rgba(74,222,128,.35)}50%{transform:translateY(-4px);box-shadow:0 8px 22px rgba(74,222,128,.75)}}
-.tg .ico{background:#2AABEE}
-.tt .ico{background:#111;border:1px solid #333}
-.off{background:linear-gradient(135deg,rgba(127,29,29,.75),rgba(69,10,10,.85));border:1px solid rgba(239,68,68,.55)}
-.off .ico{background:rgba(239,68,68,.25);border:1px solid #ef4444}
-.off .t1{color:#fca5a5}
-.off .t2{color:#fecaca;font-size:11px}
-.shk{animation:shk .35s}
-@keyframes shk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-.ft{margin-top:26px;font-size:10.5px;letter-spacing:2px;color:#9ca3af}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>JIMMY DARTS — Official Links</title>
+  <meta name="description" content="One link. All Jimmy Darts. Message me directly on WhatsApp or check out my socials and special bonus." />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-void: #070709;
+      --bg-surface: rgba(20, 20, 24, 0.72);
+      --bg-surface-hover: rgba(28, 28, 34, 0.85);
+      --text-primary: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+
+      --whatsapp-green: #25d366;
+      --whatsapp-glow: rgba(37, 211, 102, 0.42);
+      --whatsapp-border: rgba(114, 242, 159, 0.78);
+
+      --crimson-primary: #d62828;
+      --crimson-bright: #ef4444;
+      --crimson-glow: rgba(214, 40, 40, 0.45);
+      --crimson-border: rgba(220, 53, 69, 0.65);
+
+      --border-neutral: rgba(255, 255, 255, 0.12);
+      --border-neutral-hover: rgba(255, 255, 255, 0.24);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ==========================================================================
+       2. ATMOSPHERIC BACKGROUND (SMOKY MIST, AMBIENT RED GLOWS & EMBERS)
+       ========================================================================== */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(165, 20, 25, 0.24) 0%, rgba(110, 12, 16, 0.08) 32%, transparent 62%),
+        radial-gradient(circle at 50% 82%, rgba(155, 18, 22, 0.22) 0%, rgba(90, 10, 14, 0.06) 36%, transparent 65%),
+        radial-gradient(ellipse at 15% 45%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 60%, rgba(255, 255, 255, 0.025) 0%, transparent 52%),
+        #070709;
+    }
+
+    /* Subtle dark smoky clouds */
+    .smoke-layer {
+      position: absolute;
+      inset: -20%;
+      background-image:
+        radial-gradient(ellipse 45% 30% at 25% 30%, rgba(38, 38, 44, 0.35), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 75% 55%, rgba(32, 32, 38, 0.35), transparent 70%),
+        radial-gradient(ellipse 40% 25% at 40% 75%, rgba(35, 35, 42, 0.3), transparent 70%);
+      filter: blur(28px);
+      animation: smokeDrift 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes smokeDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2%, 1.5%, 0) scale(1.04); }
+    }
+
+    /* Subtle floating crimson embers matching reference background */
+    .ember {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff4d4d 0%, rgba(214, 40, 40, 0.4) 55%, transparent 100%);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.65);
+      opacity: 0.55;
+      animation: emberFloat 8s ease-in-out infinite;
+    }
+
+    @keyframes emberFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.35; }
+      50% { transform: translateY(-14px) scale(1.15); opacity: 0.75; }
+    }
+
+    /* ==========================================================================
+       3. MAIN LAYOUT & TOP HEADER BAR
+       ========================================================================== */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 18px 28px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-logo {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Pill-shaped Language Selector with glowing red border */
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(16, 12, 14, 0.78);
+      border: 1px solid rgba(214, 40, 40, 0.55);
+      box-shadow:
+        0 0 14px rgba(214, 40, 40, 0.25),
+        inset 0 0 8px rgba(214, 40, 40, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 4px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .lang-btn:hover {
+      color: #ffffff;
+    }
+
+    .lang-btn.active {
+      color: #ffffff;
+      font-weight: 700;
+      background: rgba(214, 40, 40, 0.18);
+      border-color: rgba(239, 68, 68, 0.75);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
+    }
+
+    .lang-sep {
+      color: rgba(255, 255, 255, 0.26);
+      font-size: 11px;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       4. PROFILE HERO SECTION
+       ========================================================================== */
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    .avatar-halo {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      padding: 5px;
+      background: radial-gradient(circle, rgba(214, 40, 40, 0.28) 0%, rgba(120, 15, 20, 0.12) 70%, transparent 100%);
+      border: 1.5px solid rgba(214, 40, 40, 0.65);
+      box-shadow:
+        0 0 26px rgba(214, 40, 40, 0.42),
+        0 0 55px rgba(185, 28, 28, 0.24),
+        inset 0 0 14px rgba(214, 40, 40, 0.35);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1a0709;
+      position: relative;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 7.5vw, 34px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-subtitle {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #b4b4be;
+      letter-spacing: 0.01em;
+    }
+
+    /* ==========================================================================
+       5. STACKED GLASSMORPHIC ACTION BUTTONS
+       ========================================================================== */
+    .links-stack {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .link-card {
+      position: relative;
+      width: 100%;
+      min-height: 76px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-neutral);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .link-card:active {
+      transform: scale(0.985);
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .card-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .card-chevron {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      color: rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .link-card:hover .card-chevron {
+      transform: translateX(3px);
+      color: #ffffff;
+    }
+
+    /* --------------------------------------------------------------------------
+       BUTTON 1: WHATSAPP (HIGH-ATTENTION PULSE + BORDER GLOW + PERIODIC SHAKE)
+       -------------------------------------------------------------------------- */
+    .card-whatsapp {
+      background: linear-gradient(135deg, rgba(20, 34, 26, 0.88) 0%, rgba(16, 20, 18, 0.92) 60%, rgba(36, 18, 20, 0.86) 100%);
+      border: 1.5px solid var(--whatsapp-border);
+      box-shadow:
+        0 0 22px rgba(37, 211, 102, 0.34),
+        0 0 42px rgba(37, 211, 102, 0.14),
+        inset 0 0 16px rgba(37, 211, 102, 0.14);
+      animation: whatsappAttention 3.2s ease-in-out infinite;
+    }
+
+    .card-whatsapp::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(37, 211, 102, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      animation: whatsappRipple 3.2s ease-out infinite;
+    }
+
+    .card-whatsapp .icon-badge {
+      background: rgba(37, 211, 102, 0.12);
+      border-color: rgba(37, 211, 102, 0.28);
+    }
+
+    .card-whatsapp:hover {
+      background: linear-gradient(135deg, rgba(25, 44, 33, 0.94) 0%, rgba(20, 26, 23, 0.95) 100%);
+      box-shadow:
+        0 0 30px rgba(37, 211, 102, 0.55),
+        0 0 55px rgba(37, 211, 102, 0.25),
+        inset 0 0 20px rgba(37, 211, 102, 0.22);
+    }
+
+    /* Combined gentle breathing glow + periodic attention-grabbing wiggle */
+    @keyframes whatsappAttention {
+      0%, 58%, 100% {
+        transform: scale(1) rotate(0deg);
+        box-shadow:
+          0 0 20px rgba(37, 211, 102, 0.32),
+          0 0 38px rgba(37, 211, 102, 0.12),
+          inset 0 0 14px rgba(37, 211, 102, 0.12);
+        border-color: rgba(114, 242, 159, 0.72);
+      }
+      64% {
+        transform: scale(1.022) rotate(-1.1deg);
+        box-shadow:
+          0 0 32px rgba(37, 211, 102, 0.65),
+          0 0 58px rgba(37, 211, 102, 0.28),
+          inset 0 0 22px rgba(37, 211, 102, 0.24);
+        border-color: #98ffbc;
+      }
+      69% {
+        transform: scale(1.025) rotate(1.1deg);
+      }
+      74% {
+        transform: scale(1.022) rotate(-0.8deg);
+      }
+      79% {
+        transform: scale(1.018) rotate(0.8deg);
+      }
+      84% {
+        transform: scale(1.01) rotate(0deg);
+      }
+    }
+
+    @keyframes whatsappRipple {
+      0%, 58% {
+        transform: scale(1);
+        opacity: 0;
+      }
+      65% {
+        opacity: 0.75;
+      }
+      92% {
+        transform: scale(1.045, 1.14);
+        opacity: 0;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       BUTTONS 2 & 3: TELEGRAM & TIKTOK (DARK MATTE GLASS + CLICK VIBRATION)
+       -------------------------------------------------------------------------- */
+    .card-standard:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-neutral-hover);
+    }
+
+    /* --------------------------------------------------------------------------
+       BUTTON 4: SPECIAL OFFER (CRIMSON GLASS + AMBIENT RED GLOW)
+       -------------------------------------------------------------------------- */
+    .card-offer {
+      background: linear-gradient(125deg, rgba(78, 16, 20, 0.72) 0%, rgba(46, 12, 16, 0.78) 55%, rgba(65, 14, 18, 0.72) 100%);
+      border: 1.5px solid var(--crimson-border);
+      box-shadow:
+        0 0 26px rgba(214, 40, 40, 0.34),
+        0 0 52px rgba(185, 28, 28, 0.18),
+        inset 0 0 18px rgba(214, 40, 40, 0.16);
+    }
+
+    .card-offer .icon-badge {
+      background: rgba(214, 40, 40, 0.16);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .card-offer .card-title {
+      color: #e4e4e7;
+      letter-spacing: 0.02em;
+    }
+
+    .card-offer .card-subtitle {
+      color: #a1a1aa;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .card-offer:hover {
+      border-color: rgba(248, 113, 113, 0.85);
+      box-shadow:
+        0 0 34px rgba(214, 40, 40, 0.5),
+        0 0 64px rgba(185, 28, 28, 0.25),
+        inset 0 0 22px rgba(214, 40, 40, 0.24);
+    }
+
+    /* Haptic-style click shake animation */
+    .vibrate-hit {
+      animation: hapticVibrate 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+    }
+
+    @keyframes hapticVibrate {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      15% { transform: translate3d(-5px, 0, 0) rotate(-0.6deg); }
+      30% { transform: translate3d(5px, 0, 0) rotate(0.6deg); }
+      45% { transform: translate3d(-4px, 0, 0) rotate(-0.4deg); }
+      60% { transform: translate3d(4px, 0, 0) rotate(0.4deg); }
+      75% { transform: translate3d(-2px, 0, 0); }
+      90% { transform: translate3d(2px, 0, 0); }
+    }
+
+    /* ==========================================================================
+       6. FOOTER
+       ========================================================================== */
+    .footer-tagline {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8e8e98;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       7. TOAST NOTIFICATION & SPECIAL OFFER MODAL
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      z-index: 50;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(22, 22, 27, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      color: #f4f4f5;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Modal Backdrop */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(4, 4, 6, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 22px;
+      padding: 26px 22px 22px;
+      background: linear-gradient(155deg, #1b0b0e 0%, #101014 60%, #17090b 100%);
+      border: 1.5px solid rgba(220, 53, 69, 0.65);
+      box-shadow:
+        0 0 40px rgba(214, 40, 40, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      transform: scale(0.93) translateY(10px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #d4d4d8;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(214, 40, 40, 0.3);
+      color: #ffffff;
+    }
+
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(214, 40, 40, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #b4b4be;
+      margin-bottom: 20px;
+    }
+
+    .modal-cta {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--whatsapp-border);
+      background: linear-gradient(135deg, #1f9d50 0%, #15803d 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.38);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 30px rgba(37, 211, 102, 0.6);
+    }
+  </style>
 </head>
 <body>
-<div class="top">
-  <div class="logo">JIMMY DARTS</div>
-  <div class="langs">
-    <button class="lbtn act" onclick="tr('en',this)">EN</button><span class="sep">/</span>
-    <button class="lbtn" onclick="tr('fr',this)">FR</button><span class="sep">/</span>
-    <button class="lbtn" onclick="tr('es',this)">ES</button><span class="sep">/</span>
-    <button class="lbtn" onclick="tr('it',this)">IT</button>
-  </div>
-</div>
-<div class="box">
-  <div class="av"><img src="https://ibb.co" alt=""></div>
-  <h1>JIMMY DARTS</h1>
-  <p class="sub" id="s0">All my socials — right here</p>
-  <div class="list">
-    <a href="https://wa.me" target="_top" class="btn wa">
-      <div class="left"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12.03 2C6.51 2 2.06 6.45 2.06 11.97c0 1.76.46 3.47 1.33 4.99L2 22l5.19-1.36a9.93 9.93 0 0 0 4.84 1.26c5.52 0 9.97-4.45 9.97-9.97S17.55 2 12.03 2zm5.82 14.28c-.25.69-1.43 1.33-1.99 1.41-.51.08-1.16.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.93-4.29-5.08-4.48-.15-.2-1.21-1.61-1.21-3.08 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.79-.37h.57c.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.07.17-.2.74-.87.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.41z"/></svg></div><div><span class="t1">WhatsApp</span><span class="t2" id="s1">Message me</span></div></div>
-      <span class="arr">&rsaquo;</span>
-    </a>
-    <div class="btn tg" onclick="sh(this)">
-      <div class="left"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.96 7.22c.1 0 .32.02.47.14.12.1.16.23.17.33.02.09.04.31.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.69-1.65-1.12-2.68-1.8-1.18-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.25-1.35-.37-1.3-.79.03-.22.33-.44.89-.66 3.5-1.52 5.83-2.53 7-3.01 3.33-1.39 4.03-1.63 4.48-1.64z"/></svg></div><div><span class="t1">Telegram</span><span class="t2" id="s2">My channel</span></div></div>
-      <span class="arr">&rsaquo;</span>
-    </div>
-    <div class="btn tt" onclick="sh(this)">
-      <div class="left"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .6.05.88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></div><div><span class="t1">TikTok</span><span class="t2" id="s3">Watch videos</span></div></div>
-      <span class="arr">&rsaquo;</span>
-    </div>
-    <div class="btn off" onclick="sh(this)">
-      <div class="left"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><div><span class="t1" id="s4">SPECIAL OFFER</span><span class="t2" id="s5">BONUS FOR YOU</span></div></div>
-      <span class="arr">&rsaquo;</span>
-    </div>
-  </div>
-  <div class="ft">ONE LINK. ALL JIMMY DARTS.</div>
-</div>
-<script>
-const d={
-  en:["All my socials — right here","Message me","My channel","Watch videos","SPECIAL OFFER","BONUS FOR YOU"],
-  fr:["Tous mes réseaux — juste ici","Écris-moi","Mon canal","Voir mes vidéos","OFFRE SPÉCIALE","BONUS POUR VOUS"],
-  es:["Todas mis redes — aquí mismo","Envíame un mensaje","Mi canal","Ver videos","OFERTA ESPECIAL","BONO PARA TI"],
-  it:["Tutti i miei social — proprio qui","Scrivimi","Il mio canale","Guarda i video","OFFERTA SPECIALE","BONUS PER TE"]
-};
-function tr(l,b){
-  document.querySelectorAll('.lbtn').forEach(x=>x.classList.remove('act'));
-  b.classList.add('act');
-  d[l].forEach((v,i)=>document.getElementById('s'+i).textContent=v);
-}
-function sh(e){e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');}
-</script>
-</body>
-</html>
+  <!-- Atmospheric Dark Smoky & Crimson Ember Background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="smoke-layer"></div>
+    <span class="ember" style="top: 14%; left: 26%; width: 5px; height: 5px; animation-delay: 0s;"></span>
+    <span class="ember" style="top: 12%; right: 16%; width: 6px; height: 6px; animation-delay: 1.4s;"></span>
+    <span class="ember" style="top: 29%; left: 14%; width: 4px; height: 4px; animation-delay: 2.7s;"></span>
+    <span class="ember" style="top: 32%; right: 24%; width: 4px; height: 4px; animation-delay: 0.8s;"></span>
+    <span class="ember" style="top: 52%; left: 11%; width: 5px; height: 5px; animation-delay: 3.1s;"></span>
+    <span class="ember" style="top: 56%; right: 8%; width: 6px; height: 6px; animation-delay: 1.9s;"></span>
+    <span class="ember" style="top: 78%; left: 10%; width: 4px; height: 4px; animation-delay: 2.2s;"></span>
+    <span class="ember" style
