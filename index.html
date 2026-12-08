@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JIMMY DARTS — Links</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
@@ -16,7 +16,6 @@
     flex-direction: column;
     align-items: center;
     overflow-x: hidden;
-    position: relative;
   }
   .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .dot {
@@ -28,20 +27,24 @@
 
   .container {
     width: 100%; max-width: 440px; padding: 20px 20px 36px;
-    position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center;
+    position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;
   }
 
-  /* Header */
-  .top-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  /* Header & Lang Selector */
+  .top-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; position: relative; z-index: 10; }
   .brand-top { font-weight: 800; font-size: 16px; letter-spacing: 0.5px; }
   .lang-pill {
-    display: flex; align-items: center; gap: 6px; padding: 6px 12px;
-    border-radius: 999px; background: rgba(25, 12, 12, 0.7);
-    border: 1px solid rgba(255, 75, 75, 0.35); box-shadow: 0 0 15px rgba(255, 50, 50, 0.15);
-    font-size: 12px; font-weight: 600; color: #8e8e93;
+    display: flex; align-items: center; gap: 2px; padding: 4px 8px;
+    border-radius: 999px; background: rgba(25, 12, 12, 0.85);
+    border: 1px solid rgba(255, 75, 75, 0.4); box-shadow: 0 0 15px rgba(255, 50, 50, 0.2);
+    font-size: 12px; font-weight: 700; color: #8e8e93;
   }
-  .lang-btn { background: none; border: none; color: inherit; font: inherit; cursor: pointer; padding: 2px 5px; border-radius: 999px; transition: 0.2s; }
-  .lang-btn.active { color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.08); }
+  .lang-btn {
+    background: transparent; border: 1px solid transparent; color: #9ca3af;
+    font: inherit; cursor: pointer; padding: 6px 8px; border-radius: 999px;
+    touch-action: manipulation; user-select: none;
+  }
+  .lang-btn.active { color: #fff; border-color: rgba(255, 255, 255, 0.65); background: rgba(255, 255, 255, 0.12); }
 
   /* Avatar */
   .avatar-wrap {
@@ -57,42 +60,38 @@
   h1 { font-size: 30px; font-weight: 900; letter-spacing: 1px; text-align: center; margin-bottom: 6px; }
   .subtitle { font-size: 14px; color: #b0b0b5; margin-bottom: 26px; text-align: center; }
 
-  /* Links Stack */
+  /* Links */
   .links { width: 100%; display: flex; flex-direction: column; gap: 15px; }
   .card {
     width: 100%; display: flex; align-items: center; justify-content: space-between;
     padding: 14px 18px; border-radius: 18px; text-decoration: none; color: #fff;
-    background: rgba(24, 24, 27, 0.82); border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(10px); cursor: pointer; transition: transform 0.15s ease;
-    position: relative;
+    background: rgba(24, 24, 27, 0.85); border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px); cursor: pointer; touch-action: manipulation;
   }
   .card:active { transform: scale(0.98); }
   .card-left { display: flex; align-items: center; gap: 15px; text-align: left; }
-  .icon-box {
-    width: 46px; height: 46px; border-radius: 50%; display: flex;
-    align-items: center; justify-content: center; flex-shrink: 0;
-  }
+  .icon-box { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .card-title { font-size: 17px; font-weight: 700; line-height: 1.2; }
   .card-sub { font-size: 13px; color: #9ca3af; margin-top: 2px; }
-  .arrow { color: #d1d5db; font-size: 20px; font-weight: 400; }
+  .arrow { color: #d1d5db; font-size: 20px; }
 
-  /* WhatsApp Animated Card */
+  /* WhatsApp */
   .card-wa {
-    background: linear-gradient(90deg, rgba(22, 55, 36, 0.9) 0%, rgba(20, 26, 23, 0.9) 100%);
+    background: linear-gradient(90deg, rgba(22, 55, 36, 0.92) 0%, rgba(20, 26, 23, 0.92) 100%);
     border: 1.5px solid #4ade80;
     animation: waPulse 2s infinite ease-in-out, waShake 3.5s infinite;
   }
   .wa-icon { background: #25D366; box-shadow: 0 0 15px rgba(37, 211, 102, 0.5); }
   @keyframes waPulse {
-    0%, 100% { box-shadow: 0 0 14px rgba(74, 222, 128, 0.35), inset 0 0 10px rgba(74, 222, 128, 0.1); border-color: #4ade80; }
-    50% { box-shadow: 0 0 28px rgba(74, 222, 128, 0.85), inset 0 0 16px rgba(74, 222, 128, 0.25); border-color: #86efac; }
+    0%, 100% { box-shadow: 0 0 14px rgba(74, 222, 128, 0.35); border-color: #4ade80; }
+    50% { box-shadow: 0 0 28px rgba(74, 222, 128, 0.85); border-color: #86efac; }
   }
   @keyframes waShake {
     0%, 75%, 100% { transform: translateX(0) scale(1); }
     78% { transform: translateX(-4px) rotate(-1deg) scale(1.02); }
     82% { transform: translateX(4px) rotate(1deg) scale(1.02); }
-    86% { transform: translateX(-3px) rotate(-0.5deg); }
-    90% { transform: translateX(3px) rotate(0.5deg); }
+    86% { transform: translateX(-3px); }
+    90% { transform: translateX(3px); }
   }
 
   /* Telegram & TikTok */
@@ -101,42 +100,31 @@
   .vibrate { animation: clickVibe 0.35s ease; }
   @keyframes clickVibe {
     0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-6px); }
-    40% { transform: translateX(6px); }
-    60% { transform: translateX(-4px); }
-    80% { transform: translateX(4px); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
   }
 
   /* Special Offer */
   .card-offer {
-    background: linear-gradient(90deg, rgba(135, 25, 25, 0.85) 0%, rgba(45, 14, 14, 0.9) 100%);
+    background: linear-gradient(90deg, rgba(135, 25, 25, 0.88) 0%, rgba(45, 14, 14, 0.92) 100%);
     border: 1px solid rgba(248, 113, 113, 0.45);
     box-shadow: 0 0 20px rgba(220, 38, 38, 0.25);
   }
   .offer-icon { background: rgba(220, 38, 38, 0.25); border: 1px solid rgba(248, 113, 113, 0.35); }
-  .card-offer .card-title { letter-spacing: 0.5px; text-transform: uppercase; }
-  .card-offer .card-sub { color: #fca5a5; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .card-offer .card-title { text-transform: uppercase; }
+  .card-offer .card-sub { color: #fca5a5; font-size: 12px; text-transform: uppercase; }
 
   footer { margin-top: 32px; font-size: 11px; letter-spacing: 2.5px; color: #71717a; text-transform: uppercase; text-align: center; }
 
   /* Modal */
-  .modal {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-    z-index: 10; align-items: center; justify-content: center; padding: 20px;
-  }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 20; align-items: center; justify-content: center; padding: 20px; }
   .modal.open { display: flex; }
-  .modal-box {
-    background: #18181b; border: 1px solid rgba(248, 113, 113, 0.5); border-radius: 20px;
-    padding: 24px; max-width: 360px; width: 100%; text-align: center;
-    box-shadow: 0 0 30px rgba(220, 38, 38, 0.4);
-  }
+  .modal-box { background: #18181b; border: 1px solid rgba(248, 113, 113, 0.5); border-radius: 20px; padding: 24px; max-width: 360px; width: 100%; text-align: center; }
   .modal-box h2 { font-size: 20px; margin-bottom: 10px; color: #f87171; }
   .modal-box p { font-size: 14px; color: #d4d4d8; margin-bottom: 20px; line-height: 1.5; }
-  .modal-cta {
-    display: block; width: 100%; padding: 13px; border-radius: 12px;
-    background: #25D366; color: #052e16; font-weight: 800; text-decoration: none; margin-bottom: 10px;
-  }
-  .modal-close { background: none; border: none; color: #a1a1aa; font-size: 13px; cursor: pointer; padding: 6px; }
+  .modal-cta { display: block; width: 100%; padding: 13px; border-radius: 12px; background: #25D366; color: #052e16; font-weight: 800; text-decoration: none; margin-bottom: 10px; }
+  .modal-close { background: none; border: none; color: #a1a1aa; font-size: 13px; cursor: pointer; padding: 8px; }
 </style>
 </head>
 <body>
@@ -144,20 +132,18 @@
 <div class="particles">
   <span class="dot" style="top:12%;left:18%"></span>
   <span class="dot" style="top:18%;right:22%;animation-delay:1s"></span>
-  <span class="dot" style="top:38%;left:10%;animation-delay:2s"></span>
-  <span class="dot" style="top:45%;right:14%;animation-delay:1.5s"></span>
-  <span class="dot" style="top:72%;left:15%;animation-delay:0.5s"></span>
-  <span class="dot" style="top:80%;right:18%;animation-delay:2.5s"></span>
+  <span class="dot" style="top:40%;left:10%;animation-delay:2s"></span>
+  <span class="dot" style="top:75%;right:18%;animation-delay:1.5s"></span>
 </div>
 
 <div class="container">
   <div class="top-bar">
     <div class="brand-top">JIMMY DARTS</div>
     <div class="lang-pill">
-      <button class="lang-btn active" onclick="setLang('en', this)">EN</button>/
-      <button class="lang-btn" onclick="setLang('fr', this)">FR</button>/
-      <button class="lang-btn" onclick="setLang('es', this)">ES</button>/
-      <button class="lang-btn" onclick="setLang('it', this)">IT</button>
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>/
+      <button type="button" class="lang-btn" data-lang="fr">FR</button>/
+      <button type="button" class="lang-btn" data-lang="es">ES</button>/
+      <button type="button" class="lang-btn" data-lang="it">IT</button>
     </div>
   </div>
 
@@ -169,7 +155,6 @@
   <p class="subtitle" id="t-sub">All my socials — right here</p>
 
   <div class="links">
-    <!-- WhatsApp -->
     <a href="https://wa.me/message/O5SJJEPXTLQGJ1" target="_blank" rel="noopener" class="card card-wa">
       <div class="card-left">
         <div class="icon-box wa-icon">
@@ -183,8 +168,7 @@
       <span class="arrow">&rsaquo;</span>
     </a>
 
-    <!-- Telegram -->
-    <button type="button" class="card" onclick="vibrateCard(this)">
+    <button type="button" class="card vibe-btn">
       <div class="card-left">
         <div class="icon-box tg-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="#7dd3fc"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
@@ -197,8 +181,7 @@
       <span class="arrow">&rsaquo;</span>
     </button>
 
-    <!-- TikTok -->
-    <button type="button" class="card" onclick="vibrateCard(this)">
+    <button type="button" class="card vibe-btn">
       <div class="card-left">
         <div class="icon-box tt-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#d4d4d8"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
@@ -211,8 +194,7 @@
       <span class="arrow">&rsaquo;</span>
     </button>
 
-    <!-- Special Offer -->
-    <button type="button" class="card card-offer" onclick="document.getElementById('offerModal').classList.add('open')">
+    <button type="button" class="card card-offer" id="openOffer">
       <div class="card-left">
         <div class="icon-box offer-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
@@ -229,18 +211,42 @@
   <footer>ONE LINK. ALL JIMMY DARTS.</footer>
 </div>
 
-<!-- Modal Offer -->
-<div class="modal" id="offerModal" onclick="if(event.target===this)this.classList.remove('open')">
+<div class="modal" id="offerModal">
   <div class="modal-box">
     <h2 id="m-title">SPECIAL OFFER</h2>
     <p id="m-desc">Send me a direct message on WhatsApp now to claim your exclusive bonus!</p>
     <a href="https://wa.me/message/O5SJJEPXTLQGJ1" target="_blank" rel="noopener" class="modal-cta" id="m-btn">Claim on WhatsApp</a>
-    <button class="modal-close" onclick="document.getElementById('offerModal').classList.remove('open')" id="m-close">Close</button>
+    <button type="button" class="modal-close" id="m-close">Close</button>
   </div>
 </div>
 
 <script>
-  const i18n = {
-    en: { sub: "All my socials — right here", wa: "Message me", tg: "My channel", tt: "Watch videos", of: "SPECIAL OFFER", ofSub: "BONUS FOR YOU", mTitle: "SPECIAL OFFER", mDesc: "Send me a direct message on WhatsApp now to claim your exclusive bonus!", mBtn: "Claim on WhatsApp", mClose: "Close" },
-    fr: { sub: "Tous mes réseaux — juste ici", wa: "Écris-moi", tg: "Mon canal", tt: "Voir les vidéos", of: "OFFRE SPÉCIALE", ofSub: "BONUS POUR TOI", mTitle
-      
+const T={
+  en:{sub:"All my socials — right here",wa:"Message me",tg:"My channel",tt:"Watch videos",of:"SPECIAL OFFER",ofSub:"BONUS FOR YOU",mTitle:"SPECIAL OFFER",mDesc:"Send me a direct message on WhatsApp now to claim your exclusive bonus!",mBtn:"Claim on WhatsApp",mClose:"Close"},
+  fr:{sub:"Tous mes réseaux — juste ici",wa:"Écris-moi",tg:"Mon canal",tt:"Voir les vidéos",of:"OFFRE SPÉCIALE",ofSub:"BONUS POUR TOI",mTitle:"OFFRE SPÉCIALE",mDesc:"Envoie-moi un message direct sur WhatsApp maintenant pour récupérer ton bonus exclusif !",mBtn:"Réclamer sur WhatsApp",mClose:"Fermer"},
+  es:{sub:"Todas mis redes — aquí mismo",wa:"Envíame un mensaje",tg:"Mi canal",tt:"Ver videos",of:"OFERTA ESPECIAL",ofSub:"BONO PARA TI",mTitle:"OFERTA ESPECIAL",mDesc:"¡Envíame un mensaje directo por WhatsApp ahora para reclamar tu bono exclusivo!",mBtn:"Reclamar en WhatsApp",mClose:"Cerrar"},
+  it:{sub:"Tutti i miei social — proprio qui",wa:"Scrivimi",tg:"Il mio canale",tt:"Guarda i video",of:"OFFERTA SPECIALE",ofSub:"BONUS PER TE",mTitle:"OFFERTA SPECIALE",mDesc:"Inviami subito un messaggio diretto su WhatsApp per richiedere il tuo bonus esclusivo!",mBtn:"Richiedi su WhatsApp",mClose:"Chiudi"}
+};
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.lang-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  const d=T[b.dataset.lang];
+  ['sub','wa','tg','tt','of'].forEach(k=>document.getElementById('t-'+k).textContent=d[k]);
+  document.getElementById('t-of-sub').textContent=d.ofSub;
+  document.getElementById('m-title').textContent=d.mTitle;
+  document.getElementById('m-desc').textContent=d.mDesc;
+  document.getElementById('m-btn').textContent=d.mBtn;
+  document.getElementById('m-close').textContent=d.mClose;
+}));
+document.querySelectorAll('.vibe-btn').forEach(c=>c.addEventListener('click',()=>{
+  if(navigator.vibrate)navigator.vibrate(40);
+  c.classList.remove('vibrate');void c.offsetWidth;c.classList.add('vibrate');
+}));
+const m=document.getElementById('offerModal');
+document.getElementById('openOffer').addEventListener('click',()=>m.classList.add('open'));
+document.getElementById('m-close').addEventListener('click',()=>m.classList.remove('open'));
+m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});
+</script>
+</body>
+ </html>
+ 
