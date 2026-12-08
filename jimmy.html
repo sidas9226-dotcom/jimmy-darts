@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JIMMY DARTS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{min-height:100vh;background:radial-gradient(circle at 50% 12%,#38080c 0%,#0b0506 50%,#050505 100%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:16px 16px 32px}
+.top{width:100%;max-width:420px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-weight:800;font-size:15px;letter-spacing:.8px}
+.langs{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:4px 8px}
+.lbtn{background:none;border:1px solid transparent;color:#9ca3af;padding:3px 7px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer}
+.lbtn.act{color:#fff;border-color:#ef4444;background:rgba(239,68,68,.25);box-shadow:0 0 8px rgba(239,68,68,.6)}
+.sep{color:#555;font-size:11px}
+.box{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center}
+.av{width:120px;height:120px;border-radius:50%;padding:4px;background:linear-gradient(145deg,#ef4444,#7f1d1d);box-shadow:0 0 26px rgba(239,68,68,.5);margin-bottom:14px;pointer-events:none;user-select:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#1a0b0d}
+h1{font-size:28px;font-weight:900;letter-spacing:1px;margin-bottom:4px}
+.sub{font-size:14px;color:#d1d5db;margin-bottom:22px}
+.list{width:100%;display:flex;flex-direction:column;gap:12px}
+.btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:15px;background:rgba(24,24,27,.92);border:1px solid rgba(255,255,255,.14);text-decoration:none;color:#fff;cursor:pointer}
+.left{display:flex;align-items:center;gap:14px}
+.ico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t1{font-size:16px;font-weight:700;display:block}
+.t2{font-size:12px;color:#9ca3af;display:block;margin-top:2px}
+.arr{font-size:20px;color:#9ca3af}
+.wa{background:linear-gradient(135deg,#132e1e,#0e1c14);border:1.5px solid #4ade80;animation:pulse 2s infinite}
+.wa .ico{background:#22c55e;box-shadow:0 0 12px rgba(34,197,94,.6)}
+@keyframes pulse{0%,100%{transform:translateY(0);box-shadow:0 0 12px rgba(74,222,128,.35)}50%{transform:translateY(-4px);box-shadow:0 8px 22px rgba(74,222,128,.75)}}
+.tg .ico{background:#2AABEE}
+.tt .ico{background:#111;border:1px solid #333}
+.off{background:linear-gradient(135deg,rgba(127,29,29,.75),rgba(69,10,10,.85));border:1px solid rgba(239,68,68,.55)}
+.off .ico{background:rgba(239,68,68,.25);border:1px solid #ef4444}
+.off .t1{color:#fca5a5}
+.off .t2{color:#fecaca;font-size:11px}
+.shk{animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.ft{margin-top:26px;font-size:10.5px;letter-spacing:2px;color:#9ca3af}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">JIMMY DARTS</div>
+  <div class="langs">
+    <button class="lbtn act" onclick="tr('en',this)">EN</button><span class="sep">/</span>
+    <button class="lbtn" onclick="tr('fr',this)">FR</button><span class="sep">/</span>
+    <button class="lbtn" onclick="tr('es',this)">ES</button><span class="sep">/</span>
+    <button class="lbtn" onclick="tr('it',this)">IT</button>
+  </div>
+</div>
+<div class="box">
+  <div class="av"><img src="https://ibb.co" alt=""></div>
+  <h1>JIMMY DARTS</h1>
+  <p class="sub" id="s0">All my socials — right here</p>
+  <div class="list">
+    <a href="https://wa.me" target="_top" class="btn wa">
+      <div class="left"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12.03 2C6.51 2 2.06 6.45 2.06 11.97c0 1.76.46 3.47 1.33 4.99L2 22l5.19-1.36a9.93 9.93 0 0 0 4.84 1.26c5.52 0 9.97-4.45 9.97-9.97S17.55 2 12.03 2zm5.82 14.28c-.25.69-1.43 1.33-1.99 1.41-.51.08-1.16.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.93-4.29-5.08-4.48-.15-.2-1.21-1.61-1.21-3.08 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.79-.37h.57c.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.07.17-.2.74-.87.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.41z"/></svg></div><div><span class="t1">WhatsApp</span><span class="t2" id="s1">Message me</span></div></div>
+      <span class="arr">&rsaquo;</span>
+    </a>
+    <div class="btn tg" onclick="sh(this)">
+      <div class="left"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M11.94 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.96 7.22c.1 0 .32.02.47.14.12.1.16.23.17.33.02.09.04.31.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.23-.46-1.9-.9-1.06-.69-1.65-1.12-2.68-1.8-1.18-.78-.42-1.21.26-1.91.18-.18 3.25-2.98 3.31-3.23.01-.03.01-.15-.06-.21-.07-.06-.17-.04-.25-.02-.11.02-1.79 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43-.01-1.25-.24-1.87-.44-.75-.25-1.35-.37-1.3-.79.03-.22.33-.44.89-.66 3.5-1.52 5.83-2.53 7-3.01 3.33-1.39 4.03-1.63 4.48-1.64z"/></svg></div><div><span class="t1">Telegram</span><span class="t2" id="s2">My channel</span></div></div>
+      <span class="arr">&rsaquo;</span>
+    </div>
+    <div class="btn tt" onclick="sh(this)">
+      <div class="left"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .6.05.88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></div><div><span class="t1">TikTok</span><span class="t2" id="s3">Watch videos</span></div></div>
+      <span class="arr">&rsaquo;</span>
+    </div>
+    <div class="btn off" onclick="sh(this)">
+      <div class="left"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div><div><span class="t1" id="s4">SPECIAL OFFER</span><span class="t2" id="s5">BONUS FOR YOU</span></div></div>
+      <span class="arr">&rsaquo;</span>
+    </div>
+  </div>
+  <div class="ft">ONE LINK. ALL JIMMY DARTS.</div>
+</div>
+<script>
+const d={
+  en:["All my socials — right here","Message me","My channel","Watch videos","SPECIAL OFFER","BONUS FOR YOU"],
+  fr:["Tous mes réseaux — juste ici","Écris-moi","Mon canal","Voir mes vidéos","OFFRE SPÉCIALE","BONUS POUR VOUS"],
+  es:["Todas mis redes — aquí mismo","Envíame un mensaje","Mi canal","Ver videos","OFERTA ESPECIAL","BONO PARA TI"],
+  it:["Tutti i miei social — proprio qui","Scrivimi","Il mio canale","Guarda i video","OFFERTA SPECIALE","BONUS PER TE"]
+};
+function tr(l,b){
+  document.querySelectorAll('.lbtn').forEach(x=>x.classList.remove('act'));
+  b.classList.add('act');
+  d[l].forEach((v,i)=>document.getElementById('s'+i).textContent=v);
+}
+function sh(e){e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');}
+</script>
+</body>
+</html>
